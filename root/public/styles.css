@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light;
+
+  --color-page-background: #e8e8e8;
+  --color-page-text: #000;
+  --color-card-background: #fafafa;
+  --color-card-link: #000;
+  --color-card-body: #111111;
+  --color-card-muted: #777;
+  --color-card-border: #000;
+  --color-card-focus: #000;
+
+  --step--1: clamp(0.9375rem, 0.9119rem + 0.1136vw, 1rem);
+  --step-0: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --step-1: clamp(1.35rem, 1.2631rem + 0.3864vw, 1.5625rem);
+  --step-2: clamp(1.62rem, 1.4837rem + 0.6057vw, 1.9531rem);
+  --step-6: clamp(3.3592rem, 2.7828rem + 2.5621vw, 4.7684rem);
+
+  --space-xs: clamp(0.875rem, 0.8494rem + 0.1136vw, 0.9375rem);
+  --space-s: clamp(1.125rem, 1.0739rem + 0.2273vw, 1.25rem);
+  --space-m: clamp(1.6875rem, 1.6108rem + 0.3409vw, 1.875rem);
+  --space-l: clamp(2.25rem, 2.1477rem + 0.4545vw, 2.5rem);
+  --space-xl: clamp(3.375rem, 3.2216rem + 0.6818vw, 3.75rem);
+  --space-2xl: clamp(4.5rem, 4.2955rem + 0.9091vw, 5rem);
+  --space-3xl: clamp(6.75rem, 6.4432rem + 1.3636vw, 7.5rem);
+  --space-s-l: clamp(1.125rem, 0.5625rem + 2.5vw, 2.5rem);
+  --space-2xl-3xl: clamp(4.5rem, 3.2727rem + 5.4545vw, 7.5rem);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-page-background: #1a1a1a;
+    --color-page-text: #e8e8e8;
+    --color-card-border: #858585;
+    --color-card-focus: #f0f0f0;
+  }
+}
+
+html {
+  background-color: var(--color-page-background);
+  color: var(--color-page-text);
+  font-family: "Arial", sans-serif;
+}
+
+h1, h2, h3 {
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: var(--step-2);
+  line-height: 90%;
+}
+
+h2 {
+  font-size: var(--step-1);
+  line-height: 90%;
+} 
+
+p { text-wrap: pretty; font-size: var(--step-0); }
+
+.wrapper {
+  max-width: 80rem;
+  padding-inline: var(--space-s-l);
+  margin-inline: auto;
+}
+
+.catalog_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: var(--space-m);
+}
+
+.flow > * + * { margin-block-start: var(--flow-space, var(--space-s)); }
+
+main.flow > * + * {
+    margin-top: var(--space-l);
+}
+
+.switcher {
+  --threshold: 30rem;
+  --space: var(--space-s);
+  --large: calc(1 + 7 / 10);
+}
+
+.switcher > * {
+  display: flex;
+  flex-wrap: wrap;
+  /* ↓ Multiply by -1 to make negative */
+  margin: calc(var(--space) / 2 * -1);
+}
+
+.switcher > * > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--threshold) - (100% - var(--space))) * 999);
+  /* ↓ Half the value to each element, combining to make the whole */
+  margin: calc(var(--space) / 2);
+}
+
+/* .switcher > * > :nth-child(1) {
+  flex-grow: var(--large);
+} */
+
+.switcher > * > :nth-last-child(n + 4),
+.switcher > * > :nth-last-child(n + 4) ~ * {
+  flex-basis: 100%;
+}
+
+header {
+  margin-top: var(--space-l);
+}
+
+.thumb {
+  background: var(--color-card-background);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+}
+
+.thumb:focus-within {
+  outline: 3px solid var(--color-card-focus);
+  outline-offset: 3px;
+}
+
+.thumb_link {
+  display: block;
+  height: 100%;
+  color: var(--color-card-link);
+  text-decoration: none;
+}
+
+.thumb_url {
+  color: var(--color-card-muted);
+  text-decoration: none;
+}
+
+.thumb_image {
+  display: block;
+  width: 100%;
+}
+
+.thumb_bottom {
+  --flow-space: calc(var(--space-xs) / 2);
+  padding: var(--space-xs);
+}
+
+.thumb_bottom > p {
+  color: var(--color-card-body);
+}

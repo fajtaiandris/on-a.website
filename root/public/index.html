@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>on a website</title>
+    <title>Things on a Website</title>
+    <meta
+      name="description"
+      content="Here's a list of things you'll find on a website." />
     <link rel="canonical" href="https://on-a.website/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://on-a.website/">
@@ -27,8 +30,43 @@
     <meta name="twitter:title" content="on a website">
     <meta name="twitter:image" content="https://thumb.on-a.website/og/root/1280x720.jpg">
     <meta name="twitter:image:alt" content="on a website">
+    <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <h1>Welcome on a website!</h1>
+    <main class="flow">
+      <header class="wrapper">
+        <h1>things<br/>on a website</h1>
+      </header>
+      <section class="wrapper catalog_grid" aria-label="Thumbnail catalog">
+      
+       <article class="thumb">
+          <a class="thumb_link" href="https://sins.on-a.website" aria-labelledby="sins-title">
+            <img class="thumb_image" src="https://thumb.on-a.website/og/sins/1200x630.jpg" alt="Sins on a Website preview" loading="lazy">
+            <div class="thumb_bottom flow">
+              <span class="thumb_url">sins.on-a.website</span>
+              <h2 id="sins-title">Sins on a Website</h2>
+              <p>We call these deviations sins. Not because websites must be perfect, but because they should be held accountable to a higher purpose.</p>
+            </div>
+          </a>
+        </article>
+        
+        
+        <article class="thumb">
+          <a class="thumb_link" href="https://on-a.website/" aria-labelledby="root-title">
+            <img class="thumb_image" src="https://thumb.on-a.website/og/root/1200x630.jpg" alt="Welcome on a Website preview" loading="lazy">
+            <div class="thumb_bottom flow">
+              <span class="thumb_url">on-a.website</span>
+              <h2 id="root-title">Things on a Website</h2>
+              <p>Here's a list of things you'll find on a website.</p>
+            </div>
+          </a>
+        </article>
+
+       
+
+      </section>
+      <footer>
+      </footer>
+    </main>
   </body>
 </html>
